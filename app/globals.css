@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Brand tokens ---------- */
+:root{
+  --font-sora:"Sora",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  --radius:1rem;
+  --brand:#F97316;             /* orange */
+  --brand-secondary:#7C3AED;   /* violet */
+}
+
+/* Typography + polish */
+.font-sans{ font-family:var(--font-sora); }
+html{ scroll-behavior:smooth; }
+body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+
+/* Accessible focus */
+:focus-visible{
+  outline:none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--brand);
+  border-radius:.75rem;
+}
+
+/* ---------- Reusable helpers ---------- */
+.card{ @apply rounded-2xl border border-gray-200/70 bg-white shadow-sm transition; }
+.card:hover{ @apply shadow-lg; transform:translateY(-1px); }
+
+.section-divider{ @apply h-px w-full bg-gradient-to-r from-transparent via-gray-200 to-transparent; }
+
+.pill{
+  @apply inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white/80 px-3 py-1 text-xs text-gray-700 backdrop-blur-sm;
+}
+
+.float-shadow{
+  box-shadow:
+    0 24px 60px -24px rgba(0,0,0,.28),
+    0 12px 24px -10px rgba(0,0,0,.18);
+}
+
+/* Hero background vignette */
+.hero-vignette{
+  background:
+    radial-gradient(36% 26% at 50% 18%, rgba(124,58,237,.06), transparent 58%),
+    radial-gradient(42% 36% at 50% 46%, rgba(0,0,0,.055), transparent 68%);
+}
+
+/* Soft stage highlight */
+.radial-soft{
+  background: radial-gradient(36% 32% at 50% 42%, rgba(249,115,22,.12), transparent 72%);
+}
+
+/* Brand gradient helpers */
+.brand-gradient{ background-image:linear-gradient(90deg,var(--brand),var(--brand-secondary)); }
+.brand-gradient-text{
+  background-image:linear-gradient(90deg,var(--brand),var(--brand-secondary));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+
+/* CTA */
+.btn-primary{
+  background-image:linear-gradient(90deg,var(--brand),var(--brand-secondary));
+  color:#fff; transition:transform .15s ease, box-shadow .2s ease, filter .2s ease;
+  box-shadow: 0 10px 24px -12px rgba(124,58,237,.35), 0 8px 18px -10px rgba(249,115,22,.35);
+}
+.btn-primary:hover{ transform:translateY(-1px); filter:brightness(1.03); }
+.btn-primary:active{ transform:translateY(0); filter:brightness(.98); }
+
+/* Hero logo sizing */
+.hero-logo-wrap{
+  @apply relative mx-auto flex items-center justify-center;
+  width:clamp(220px,18vw,340px);
+  height:clamp(160px,13vw,240px);
+  filter:drop-shadow(0 18px 42px rgba(0,0,0,.22));
+}
+.hero-logo{ @apply max-w-full max-h-full object-contain select-none; }
+
+/* Hero stage card (optional) */
+.hero-stage{
+  background:linear-gradient(180deg,rgba(255,255,255,0.86),rgba(255,255,255,0.72));
+  border-radius:24px;
+  box-shadow: 0 45px 90px -35px rgba(0,0,0,.25), 0 18px 40px -18px rgba(0,0,0,.18);
+}
+
+/* Bottom strip */
+.bottom-strip{
+  @apply sticky bottom-0 z-40 w-full border-t;
+  border-top-color:rgba(249,115,22,.62);
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.88));
+  backdrop-filter:blur(8px);
+}
+
+.noselect{ user-select:none; -webkit-user-select:none; }
+
+/* Overlay */
+.overlay-backdrop{
+  background:radial-gradient(80% 70% at 50% 40%, rgba(17,24,39,.66), rgba(17,24,39,.88));
+  backdrop-filter:blur(6px);
+}
+.overlay-panel{
+  @apply rounded-2xl border border-white/10 bg-white/95 shadow-2xl;
+  box-shadow: 0 40px 120px -35px rgba(0,0,0,.45), 0 24px 48px -24px rgba(0,0,0,.28);
+}
+
+/* Dark mode touches */
+@media (prefers-color-scheme: dark){
+  :root{ color-scheme:dark; }
+  .card{ @apply border-gray-800/60 bg-gray-900; }
+  .pill{ @apply border-gray-700 bg-gray-900/70 text-gray-200; }
+  .section-divider{ @apply bg-gray-800; }
+  .bottom-strip{
+    background:linear-gradient(180deg,rgba(17,24,39,.40),rgba(17,24,39,.78));
+    border-top-color:rgba(249,115,22,.55);
+    backdrop-filter:blur(10px);
+  }
+  .overlay-panel{ @apply bg-gray-900/95 border-gray-800; }
+}
+
+/* Marquee */
+@keyframes marquee{ 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+.animate-marquee{ animation:marquee 24s linear infinite; }
+
+/* ---------- Background motion for hero ---------- */
+@keyframes bgpan { 
+  0% { transform: translate3d(0,0,0) rotate(0deg); }
+  50% { transform: translate3d(-2%, -2%, 0) rotate(180deg); }
+  100% { transform: translate3d(0,0,0) rotate(360deg); }
+}
+@layer utilities {
+  .animate-bgpan { animation: bgpan 18s linear infinite; }
+}
+
+/* =========================
+   Hero FX layers
+   ========================= */
+.fx-grid {
+  pointer-events: none;
+  position: absolute;
+  inset: -10%;
+  opacity: .14;
+  mix-blend-mode: soft-light;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(85% 75% at 50% 45%, #000 70%, transparent 95%);
+          mask-image: radial-gradient(85% 75% at 50% 45%, #000 70%, transparent 95%);
+}
+
+.fx-aurora {
+  pointer-events: none;
+  position: absolute;
+  inset: -55%;
+  opacity: .50;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    rgba(132,56,255,0.18),
+    rgba(0,163,255,0.18),
+    rgba(255,99,132,0.18),
+    rgba(132,56,255,0.18)
+  );
+  filter: blur(40px);
+  -webkit-mask-image: radial-gradient(80% 70% at 50% 45%, #000 60%, transparent 90%);
+          mask-image: radial-gradient(80% 70% at 50% 45%, #000 60%, transparent 90%);
+}
+
+/* Softer, feathered cursor glow (uses --mx/--my from HeroBackgroundFX) */
+.fx-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: -40%;
+  opacity: var(--halo, 0.18);
+  filter: blur(90px) saturate(1.1);
+  background:
+    radial-gradient(
+      30% 30% at var(--mx,50%) var(--my,50%),
+      rgba(249,115,22,0.18),
+      rgba(124,58,237,0.16),
+      transparent 70%
+    );
+  -webkit-mask-image: radial-gradient(80% 70% at 50% 45%, #000 70%, transparent 95%);
+          mask-image: radial-gradient(80% 70% at 50% 45%, #000 70%, transparent 95%);
+  transition: opacity .35s ease, background .35s ease;
+}
+
+.fx-corner-a, .fx-corner-b {
+  pointer-events: none; position: absolute; border-radius: 9999px; filter: blur(36px);
+}
+.fx-corner-a { top: -6rem; left: -6rem; width: 20rem; height: 20rem;
+  background: radial-gradient(closest-side, rgba(255,127,80,0.35), transparent);
+}
+.fx-corner-b { bottom: -6rem; right: -6rem; width: 24rem; height: 24rem;
+  background: radial-gradient(closest-side, rgba(88,101,242,0.35), transparent);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .animate-bgpan { animation: none !important; }
+}
